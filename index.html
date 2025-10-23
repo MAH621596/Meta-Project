@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <title>MetaApp</title>
+    <style>
+        body {
+            background: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        header .metaNavBar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            overflow: hidden;
+            background: #fff;
+            padding: 0.6rem 0;
+        }
+
+        header .metaContainer {
+            padding: 0 100px;
+        }
+
+        header .metaNavBar .custom-nav-toggler {
+            padding: .1rem;
+        }
+
+        header .metaNavBar .custom-nav-toggler:focus {
+            box-shadow: none;
+        }
+
+        header .metaNavBar .custom-navbar-nav .custom-nav-item .custom-nav-link {
+            color: #232323;
+            font-size: 14px;
+            letter-spacing: .9px;
+            line-height: 20px;
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+            -webkit-transition: all 0.3s ease-in-out;
+            -moz-transition: all 0.3s ease-in-out;
+        }
+
+        header .metaNavBar .custom-navbar-nav .custom-nav-item .custom-nav-link:not(.no-hover-effect):hover {
+            border-bottom: 3px solid #232323;
+        }
+
+        header .metaNavBar .metaLogIn {
+            padding-left: 18px;
+            border-left: 1px solid #67788a;
+            margin-left: 10px;
+        }
+
+        header .metaNavBar .metaLogIn a i {
+            font-size: 18px;
+        }
+
+        section .mainContent {
+            padding: 124px 22px;
+        }
+
+        .meta-connect {
+            padding-top: 32px;
+            padding-bottom: 80px;
+        }
+
+        .meta-connect p {
+            font-size: min(calc(.7vw + .85625rem), 1.5rem);
+            letter-spacing: 4.3px;
+            line-height: 32.16px;
+            font-weight: 400;
+            font-size: 24px;
+            color: #1c2b33;
+        }
+
+        .meta-connect h2 {
+            color: rgb(28, 30, 33);
+            font-size: min(8.4px + 4.4vw, 72px);
+            font-weight: 600;
+            line-height: 115%;
+            width: 85%;
+            padding-top: 38px;
+        }
+
+        .metaWatchWrapper {
+            cursor: pointer;
+        }
+
+        .meta-connect-img img {
+            width: 92%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .customCanvas {
+            top: 10%;
+            box-shadow: 0 0 20px 0 rgba(0, 0, 0, .1);
+            border-left: 0;
+            z-index: 9999;
+        }
+
+        .customCareerBtn.btn-secondary {
+            letter-spacing: 0.9px
+        }
+
+        .customCareerBtn.btn-secondary:focus {
+            box-shadow: none !important;
+        }
+
+        .customCareerBtn.btn-secondary:active {
+            box-shadow: none !important;
+        }
+
+        /* Custom CSS to disable the fade effect */
+        .offcanvas.fade {
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+            transition: none !important;
+        }
+
+        @media (max-width:1200px) {
+            .meta-connect {
+                padding-bottom: 60px;
+            }
+
+            .meta-connect h2 {
+                width: 100%;
+            }
+        }
+
+        @media (max-width:992px) {
+            header .metaContainer {
+                padding: 0 16px;
+            }
+
+            header .metaNavBar .metaLogIn {
+                padding-left: 0;
+                border-left: none;
+                margin-left: 0;
+            }
+
+            header .metaNavBar .metaLogIn a i {
+                display: none;
+            }
+        }
+
+        @media (max-width:768px) {
+            .customCanvas.offcanvas {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light metaNavBar">
+            <div class="container-fluid metaContainer">
+                <a class="navbar-brand" href="#">
+                    <i class="fa fa-search fw-bold" style="color: #3689ea;"></i> <span class="fw-bold">RMS</span>Online
+                </a>
+                <button class="navbar-toggler custom-nav-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav custom-navbar-nav ms-auto">
+                        <li class="nav-item custom-nav-item pe-3">
+                            <a class="nav-link custom-nav-link active ps-0 pe-0 pb-0" aria-current="page"
+                                href="https://www.metacareers.com/jobs">Jobs</a>
+                        </li>
+                        <li class="nav-item custom-nav-item metaLogIn">
+                            <a class="nav-link custom-nav-link pe-0 pb-0 no-hover-effect" href="#" id="iconButton"
+                                data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight"
+                                aria-controls="offcanvasRight">Log in <i class="fa fa-angle-down fw-bold"></i></a>
+                        </li>
+                        <div class="offcanvas offcanvas-end customCanvas" data-bs-scroll="true" data-bs-backdrop="false"
+                            tabindex="-1" id="offcanvasRight" aria-labelledby="offcanvasRightLabel">
+                            <div class="offcanvas-header pt-5 ps-4 pe-4">
+                                <h4 id="offcanvasRightLabel">Create a Career Profile</h4>
+                            </div>
+                            <div class="offcanvas-body ps-4 pe-4 pt-0">
+                                <h5>You can create a Career Profile to get job suggestions, prepare for the interview
+                                    process, and more.</h5>
+                                <a href="#"
+                                    class="btn btn-secondary customCareerBtn mt-3 pt-2 pb-2 ps-4 pe-4 mb-5">Create
+                                    Career Profile</a>
+                                <h5>Already have a Career Profile?</h5>
+                                <a href="#" class="text-secondary mt-3 mb-5">Log In</a>
+                            </div>
+                        </div>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+
+    <section>
+        <div class="container mainContent">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="meta-connect text-center text-lg-start">
+                        <p class="mb-0">CONNECT WITH RECRUITERS</p>
+                        <h2>Expanding reality, today and tomorrow </h2>
+                    </div>
+
+                    <div
+                        class="metaWatchWrapper d-flex justify-content-center justify-content-lg-start align-items-center mb-5 mb-lg-0">
+                        <div class="metaWatch me-2">
+                            <svg height="34px" transform="scale(1,1)" version="1.1" viewBox="0 0 38 38" width="34px"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <g fill="none" fill-rule="evenodd" stroke="none" stroke-width="1">
+                                    <title>Careers site call to action icon - circle with right arrow</title>
+                                    <g transform="translate(-5.000000, -5.000000)">
+                                        <g transform="translate(6.000000, 6.000000)">
+                                            <circle cx="18" cy="18" r="18" stroke=" #1c1e21 " stroke-width="1"></circle>
+                                            <g stroke=" #1c1e21 " stroke-width="2"
+                                                transform="translate(11.000000, 13.000000)">
+                                                <polyline points="8 0 13 5 8 10" stroke-linecap="square"></polyline>
+                                                <path d="M0,5 L13,5"></path>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="metaWatchContent">
+                            <p class="mb-0">Watch on-demand</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="meta-connect-img d-flex justify-content-center justify-content-lg-end">
+                        <img src="https://cdn.dribbble.com/users/2918596/screenshots/7894471/02_hiring.gif"
+                            class="img-fluid" alt="...">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <script>
+        const iconButton = document.getElementById('iconButton');
+        let isClicked = false;
+
+        iconButton.addEventListener('click', () => {
+            // Toggle between two Font Awesome icons
+            if (isClicked) {
+                iconButton.innerHTML = 'Log in <i class="fa fa-angle-down"></i>';
+            } else {
+                iconButton.innerHTML = 'Log in <i class="fa fa-angle-up"></i>';
+            }
+            isClicked = !isClicked; // Toggle the clicked state
+        });
+
+        const Offcanvas = document.getElementsByClassName('offcanvas');
+        if (Offcanvas.classList.contains('show')) {
+            console.log('The element has the class "my-class".');
+        }
+    </script>
+</body>
+
+</html>
